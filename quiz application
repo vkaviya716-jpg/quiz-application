@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Application</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-image:url("https://img.magnific.com/free-psd/3d-rendering-questions-background_23-2151455632.jpg?semt=ais_hybrid&w=740&q=80");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        .container {
+            width: 600px;
+            margin: 30px auto;
+            background: rgba(0);
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .question {
+            margin-bottom: 20px;
+        }
+
+        button {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 20px;
+            background-color: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #result {
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Online Quiz</h1>
+
+    <div class="question">
+        <h3>1. HTML stands for?</h3>
+        <input type="radio" name="q1" value="1"> Hyper Text Markup Language<br>
+        <input type="radio" name="q1" value="0"> High Text Machine Language<br>
+        <input type="radio" name="q1" value="0"> Hyper Transfer Markup Language
+    </div>
+
+    <div class="question">
+        <h3>2. Which language is used for styling web pages?</h3>
+        <input type="radio" name="q2" value="0"> HTML<br>
+        <input type="radio" name="q2" value="1"> CSS<br>
+        <input type="radio" name="q2" value="0"> Python
+    </div>
+
+    <div class="question">
+        <h3>3. Which keyword is used to declare a variable in JavaScript?</h3>
+        <input type="radio" name="q3" value="1"> let<br>
+        <input type="radio" name="q3" value="0"> define<br>
+        <input type="radio" name="q3" value="0"> int
+    </div>
+
+    <div class="question">
+        <h3>4. Which company developed JavaScript?</h3>
+        <input type="radio" name="q4" value="0"> Microsoft<br>
+        <input type="radio" name="q4" value="1"> Netscape<br>
+        <input type="radio" name="q4" value="0"> Google
+    </div>
+
+    <div class="question">
+        <h3>5. Which symbol is used for comments in JavaScript?</h3>
+        <input type="radio" name="q5" value="1"> //<br>
+        <input type="radio" name="q5" value="0"> ##<br>
+        <input type="radio" name="q5" value="0"> **
+    </div>
+
+    <button onclick="calculateScore()">Submit Quiz</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function calculateScore() {
+    let score = 0;
+
+    let answers = document.querySelectorAll('input[type="radio"]:checked');
+
+    answers.forEach(answer => {
+        score += parseInt(answer.value);
+    });
+
+    document.getElementById("result").innerHTML =
+        "Your Final Score: " + score + " / 5";
+}
+</script>
+
+</body>
+</html>
